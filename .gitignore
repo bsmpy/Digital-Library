@@ -1,0 +1,30 @@
+# ---- Secrets & data (NEVER commit) ----
+backend/.env
+**/.env
+!**/.env.example
+*.sqlite3
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+
+# ---- Python ----
+backend/venv/
+**/__pycache__/
+*.py[cod]
+*.log
+
+# ---- Node / builds ----
+node_modules/
+frontend/dist/
+admin/dist/
+frontend/node_modules/
+admin/node_modules/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# ---- PM2 ----
+.pm2/
