@@ -142,7 +142,7 @@ class BookViewSet(viewsets.ModelViewSet):
                 qs = qs.filter(genre_id=genre)
             else:
                 qs = qs.filter(genre__slug=genre)
-        if year:
+        if year and str(year).isdigit():
             qs = qs.filter(published_year=year)
         if author:
             qs = qs.filter(author__icontains=author)
@@ -236,7 +236,7 @@ class BookViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['get'])
     def related(self, request):
         book_id = request.query_params.get('book_id')
-        if not book_id:
+        if not book_id or not str(book_id).isdigit():
             return Response({'detail': 'book_id is required.'}, status=status.HTTP_400_BAD_REQUEST)
         try:
             book = Book.objects.select_related('genre').annotate(favorite_count=Count('favorites', distinct=True)).get(pk=book_id)
