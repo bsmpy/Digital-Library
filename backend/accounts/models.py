@@ -3,7 +3,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.db import models
 from django.utils import timezone
 from datetime import timedelta
-import random
+import secrets
 
 
 class UserRole(models.TextChoices):
@@ -105,7 +105,7 @@ class PasswordResetCode(models.Model):
 
     @classmethod
     def generate_code(cls):
-        return f"{random.randint(0, 999999):06d}"
+        return f"{secrets.randbelow(1_000_000):06d}"
 
     def is_expired(self):
         return timezone.now() > self.created_at + timedelta(minutes=15)

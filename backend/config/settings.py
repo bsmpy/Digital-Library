@@ -28,6 +28,9 @@ def env_list(name, default=''):
 
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'dev-only-insecure-key-change-me')
 DEBUG = env_bool('DJANGO_DEBUG', '0')
+if not DEBUG and SECRET_KEY in {'', 'dev-only-insecure-key-change-me', 'change-me'}:
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('Set DJANGO_SECRET_KEY in backend/.env (required when DJANGO_DEBUG=0).')
 ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', 'api.library.sammy.uz,library.sammy.uz,127.0.0.1,localhost')
 
 INSTALLED_APPS = [

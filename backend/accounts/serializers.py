@@ -245,7 +245,10 @@ class StaffUserCreateUpdateSerializer(serializers.ModelSerializer):
         return attrs
 
     def create(self, validated_data):
-        password = validated_data.pop('password', None) or 'ChangeMe123!'
+        password = validated_data.pop('password', None)
+        if not password:
+            raise serializers.ValidationError({'password': 'Password is required for a new staff user.'})
+        validate_password(password)
         role = validated_data.pop('role', UserRole.ADMIN)
         request = self.context.get('request')
         return User.objects.create_user(

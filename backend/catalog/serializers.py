@@ -167,8 +167,10 @@ class BookDetailSerializer(BookListSerializer):
         fields = BookListSerializer.Meta.fields + ['preview_pdf_url', 'limited_preview_pdf_url']
 
     def get_preview_pdf_url(self, obj) -> str | None:
+        # The full PDF is public only for books cleared for it; otherwise
+        # readers get the limited preview through the read/ action.
         request = self.context.get('request')
-        if request and obj.preview_pdf:
+        if request and obj.preview_pdf and obj.teacher_permission:
             return request.build_absolute_uri(obj.preview_pdf.url)
         return None
 
@@ -189,6 +191,12 @@ class BookCreateUpdateSerializer(serializers.ModelSerializer):
             'cover', 'preview_pdf', 'published_year', 'pages_count', 'language', 'rating',
             'open_links_enabled', 'open_link_1', 'open_link_2', 'open_link_3',
         ]
+
+    def validate_preview_pdf(self, value):
+        # /media/ is served straight by nginx: refuse anything that is not a PDF.
+        if value and not str(value.name).lower().endswith('.pdf'):
+            raise serializers.ValidationError('Only PDF files are allowed.')
+        return value
 
     def validate_language(self, value):
         if value not in SUPPORTED_BOOK_LANGUAGES:

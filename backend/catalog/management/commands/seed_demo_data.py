@@ -1,7 +1,8 @@
 from io import BytesIO
 from pathlib import Path
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.contrib.auth import get_user_model
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import A4
@@ -64,6 +65,10 @@ class Command(BaseCommand):
     help = 'Seed demo genres, books and staff users.'
 
     def handle(self, *args, **options):
+        # Creates staff accounts with publicly known passwords: never in production.
+        if not settings.DEBUG:
+            raise CommandError('seed_demo_data runs only with DJANGO_DEBUG=1.')
+
         def ensure_user(email, password, **defaults):
             instance = User.objects.filter(email=email).first()
             if not instance:
