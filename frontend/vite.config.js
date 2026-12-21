@@ -2,8 +2,8 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-// Public site: https://library.sammy.uz  (served by nginx from ./dist)
-// API:         https://api.library.sammy.uz
+// Public site: https://library.example.com  (served by nginx from ./dist)
+// API:         https://api.library.example.com
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const backend = env.VITE_DEV_API_PROXY || 'http://127.0.0.1:1014'
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       port: 1015,
       strictPort: true,
-      allowedHosts: ['library.sammy.uz', 'www.library.sammy.uz', 'localhost', '127.0.0.1'],
+      allowedHosts: ['library.example.com', 'www.library.example.com', 'localhost', '127.0.0.1'],
       // Only used by `npm run dev`; the production build calls the API domain directly.
       proxy: {
         '/api': { target: backend, changeOrigin: true, secure: false },
@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: '0.0.0.0',
       port: 1015,
-      allowedHosts: ['library.sammy.uz', 'www.library.sammy.uz', 'localhost', '127.0.0.1'],
+      allowedHosts: ['library.example.com', 'www.library.example.com', 'localhost', '127.0.0.1'],
     },
   }
 })

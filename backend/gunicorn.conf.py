@@ -1,4 +1,4 @@
-"""Gunicorn configuration for the BSM electronic library API (api.library.sammy.uz)."""
+"""Gunicorn configuration for the BSM electronic library API (api.library.example.com)."""
 import multiprocessing
 import os
 

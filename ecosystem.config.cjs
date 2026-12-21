@@ -1,19 +1,19 @@
-// PM2 process definition for library.sammy.uz (BSM elektron kutubxona).
+// PM2 process definition for library.example.com (digital library).
 //
 // Production layout:
-//   library.sammy.uz        -> nginx serves frontend/dist (static build)
-//   library.sammy.uz/admin/ -> nginx serves admin/dist    (static build, base=/admin/)
-//   api.library.sammy.uz    -> nginx proxies to this gunicorn on 127.0.0.1:1014
+//   library.example.com        -> nginx serves frontend/dist (static build)
+//   library.example.com/admin/ -> nginx serves admin/dist    (static build, base=/admin/)
+//   api.library.example.com    -> nginx proxies to this gunicorn on 127.0.0.1:1014
 //
 //   pm2 start ecosystem.config.cjs && pm2 save
 module.exports = {
   apps: [
     {
       name: 'bsm_library_backend',
-      cwd: '/www/wwwroot/education/library.sammy.uz/backend',
-      interpreter: '/www/wwwroot/education/library.sammy.uz/backend/venv/bin/python',
-      script: '/www/wwwroot/education/library.sammy.uz/backend/venv/bin/gunicorn',
-      args: '--config /www/wwwroot/education/library.sammy.uz/backend/gunicorn.conf.py config.wsgi:application',
+      cwd: `${__dirname}/backend`,
+      interpreter: `${__dirname}/backend/venv/bin/python`,
+      script: `${__dirname}/backend/venv/bin/gunicorn`,
+      args: `--config ${__dirname}/backend/gunicorn.conf.py config.wsgi:application`,
       env: {
         DJANGO_SETTINGS_MODULE: 'config.settings',
         PYTHONUNBUFFERED: '1',

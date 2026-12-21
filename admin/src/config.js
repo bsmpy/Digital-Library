@@ -1,5 +1,5 @@
-// The admin panel is served from https://library.sammy.uz/admin/ while the API lives
-// on https://api.library.sammy.uz — so the base URL has to be absolute in production.
+// The admin panel is served from https://library.example.com/admin/ while the API lives
+// on https://api.library.example.com — so the base URL has to be absolute in production.
 
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api').trim()
 

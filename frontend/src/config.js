@@ -1,7 +1,7 @@
 // Single source of truth for the backend location.
 //
-// Production: the SPA is served from https://library.sammy.uz and talks to the API
-// on https://api.library.sammy.uz (VITE_API_BASE_URL, see .env.production).
+// Production: the SPA is served from https://library.example.com and talks to the API
+// on https://api.library.example.com (VITE_API_BASE_URL, see .env.production).
 // Development: the value is empty, so requests stay relative ("/api/...") and
 // the Vite dev proxy forwards them to the backend.
 

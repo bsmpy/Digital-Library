@@ -1,4 +1,4 @@
-"""Django settings for the BSM electronic library (api.library.sammy.uz).
+"""Django settings for the BSM electronic library (api.library.example.com).
 
 Production topology
 -------------------
@@ -31,7 +31,7 @@ DEBUG = env_bool('DJANGO_DEBUG', '0')
 if not DEBUG and SECRET_KEY in {'', 'dev-only-insecure-key-change-me', 'change-me'}:
     from django.core.exceptions import ImproperlyConfigured
     raise ImproperlyConfigured('Set DJANGO_SECRET_KEY in backend/.env (required when DJANGO_DEBUG=0).')
-ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', 'api.library.sammy.uz,library.sammy.uz,127.0.0.1,localhost')
+ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', 'api.library.example.com,library.example.com,127.0.0.1,localhost')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -161,14 +161,14 @@ SPECTACULAR_SETTINGS = {
 }
 
 # ---------------------------------------------------------------- CORS / CSRF
-FRONTEND_URL = os.getenv('FRONTEND_URL', 'https://library.sammy.uz').rstrip('/')
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'https://library.example.com').rstrip('/')
 ADMIN_URL = os.getenv('ADMIN_URL', f'{FRONTEND_URL}/admin/')
-API_PUBLIC_URL = os.getenv('API_PUBLIC_URL', 'https://api.library.sammy.uz').rstrip('/')
+API_PUBLIC_URL = os.getenv('API_PUBLIC_URL', 'https://api.library.example.com').rstrip('/')
 
 CORS_ALLOW_ALL_ORIGINS = env_bool('CORS_ALLOW_ALL_ORIGINS', '0')
 CORS_ALLOWED_ORIGINS = env_list(
     'CORS_ALLOWED_ORIGINS',
-    f'{FRONTEND_URL},https://www.library.sammy.uz,http://localhost:1015,http://localhost:1016',
+    f'{FRONTEND_URL},https://www.library.example.com,http://localhost:1015,http://localhost:1016',
 )
 CORS_ALLOW_CREDENTIALS = True
 # The catalog serves PDFs through XHR; the browser needs to read the filename.
@@ -176,7 +176,7 @@ CORS_EXPOSE_HEADERS = ['Content-Disposition', 'Content-Length']
 
 CSRF_TRUSTED_ORIGINS = env_list(
     'CSRF_TRUSTED_ORIGINS',
-    f'{FRONTEND_URL},https://www.library.sammy.uz,{API_PUBLIC_URL}',
+    f'{FRONTEND_URL},https://www.library.example.com,{API_PUBLIC_URL}',
 )
 
 # ------------------------------------------------------- Reverse proxy / TLS

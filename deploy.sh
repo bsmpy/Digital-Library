@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# library.sammy.uz — BSM elektron kutubxona, production deploy.
+# library.example.com — digital library, production deploy.
 #
-#   library.sammy.uz        -> frontend/dist   (nginx static)
-#   library.sammy.uz/admin/ -> admin/dist      (nginx static, vite base=/admin/)
-#   api.library.sammy.uz    -> gunicorn 127.0.0.1:1014 (nginx proxy, PM2 process "bsm_library_backend")
+#   library.example.com        -> frontend/dist   (nginx static)
+#   library.example.com/admin/ -> admin/dist      (nginx static, vite base=/admin/)
+#   api.library.example.com    -> gunicorn 127.0.0.1:1014 (nginx proxy, PM2 process "bsm_library_backend")
 #
 # TLS is terminated by Caddy inside OPNsense; nginx here only listens on :80.
 set -euo pipefail
 
-ROOT="/www/wwwroot/education/library.sammy.uz"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOMAIN="${LIBRARY_DOMAIN:-library.example.com}"
 PY="$ROOT/backend/venv/bin/python"
 
 echo "==> Backend: dependencies, migrations, static files"
@@ -48,15 +49,15 @@ build_spa() {
   [ -f dist/index.html ] || { echo "ERROR: $dir/dist/index.html was not produced." >&2; return 1; }
 }
 
-build_spa frontend "Frontend (library.sammy.uz)"
-build_spa admin    "Admin (library.sammy.uz/admin/)"
+build_spa frontend "Frontend ($DOMAIN)"
+build_spa admin    "Admin ($DOMAIN/admin/)"
 
 echo "==> Restart API and reload nginx"
 pm2 restart bsm_library_backend --update-env
 nginx -t && nginx -s reload
 
 echo "==> Smoke test"
-for probe in "library.sammy.uz /" "library.sammy.uz /admin/" "api.library.sammy.uz /healthz" "api.library.sammy.uz /api/books/"; do
+for probe in "$DOMAIN /" "$DOMAIN /admin/" "api.$DOMAIN /healthz" "api.$DOMAIN /api/books/"; do
   set -- $probe
   code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" -H 'X-Forwarded-Proto: https' "http://127.0.0.1$2")
   printf '  %-22s %-16s %s\n' "$1" "$2" "$code"
